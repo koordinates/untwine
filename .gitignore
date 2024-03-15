@@ -39,3 +39,6 @@ build
 
 # vim
 *.sw[a-z]
+
+# Kx: build artifacts
+*.deb
