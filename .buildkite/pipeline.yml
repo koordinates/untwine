@@ -18,14 +18,16 @@ steps:
         command: ".buildkite/build.sh"
         artifact_paths:
           - "build/*.deb"
-        # Built under QEMU on the amd64 CI host.
+        # Cross-compiled in an amd64 container.
         env:
-          DOCKER_DEFAULT_PLATFORM: linux/arm64
+          DOCKER_DEFAULT_PLATFORM: linux/amd64
+          TARGET_ARCH: arm64
         plugins:
           - docker#v5.10.0:
               image: "${ECR}/trixiebuild:master.latest"
               environment:
                 - BUILDKITE_BUILD_NUMBER
+                - TARGET_ARCH
 
   - wait: ~
 
