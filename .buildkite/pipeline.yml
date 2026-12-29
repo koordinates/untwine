@@ -6,8 +6,8 @@ steps:
         command: ".buildkite/build.sh"
         artifact_paths:
           - "build/*.deb"
-        agents:
-          queue: default
+        env:
+          DOCKER_DEFAULT_PLATFORM: linux/amd64
         plugins:
           - docker#v5.10.0:
               image: "${ECR}/trixiebuild:master.latest"
@@ -18,8 +18,9 @@ steps:
         command: ".buildkite/build.sh"
         artifact_paths:
           - "build/*.deb"
-        agents:
-          queue: default_arm64
+        # Built under QEMU on the amd64 CI host.
+        env:
+          DOCKER_DEFAULT_PLATFORM: linux/arm64
         plugins:
           - docker#v5.10.0:
               image: "${ECR}/trixiebuild:master.latest"
@@ -29,6 +30,7 @@ steps:
   - wait: ~
 
   - label: ":debian: Publish deb"
+    branches: "kx-*"
     command:
       - >
         aptly-upload
